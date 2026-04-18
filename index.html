@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMAX Marketing OS</title>
+<style>
+:root{--bg:#0a0c10;--card:#12151e;--card2:#1a1e2e;--border:#1e2235;--text:#e8eaf0;--dim:#6b7194;--accent:#6366f1;--g:#22c55e;--g-bg:rgba(34,197,94,.12);--r:#ef4444;--r-bg:rgba(239,68,68,.12);--y:#eab308;--y-bg:rgba(234,179,8,.12);--b:#3b82f6;--b-bg:rgba(59,130,246,.12);--p:#a855f7;--c:#06b6d4;--o:#f97316}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:13px}
+.ctn{max-width:1480px;margin:0 auto;padding:20px}
+.hdr{text-align:center;padding:20px 0 16px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.hdr h1{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:var(--dim);font-size:12px;margin-top:4px}
+.nav{display:flex;gap:4px;background:var(--card);border-radius:10px;padding:4px;margin-bottom:20px;overflow-x:auto;border:1px solid var(--border);position:sticky;top:8px;z-index:100;backdrop-filter:blur(12px)}
+.nb{padding:9px 14px;border:none;background:0;color:var(--dim);border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap;transition:.2s}
+.nb:hover{background:var(--card2);color:var(--text)}.nb.on{background:var(--accent);color:#fff}
+.sec{display:none;animation:fi .3s ease}.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sh{margin-bottom:20px}.sh h2{font-size:20px;font-weight:700;margin-bottom:2px}.sh p{color:var(--dim);font-size:12px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.kc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;transition:transform .2s}
+.kc:hover{transform:translateY(-2px)}
+.kl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kv{font-size:24px;font-weight:700}.ks{font-size:11px;margin-top:4px}
+.tw{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow-x:auto;margin-bottom:16px}
+.tt{padding:14px 16px 10px;font-size:14px;font-weight:600;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.tt .tag{font-size:10px;padding:3px 8px;border-radius:12px;background:var(--b-bg);color:var(--b)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:10px 14px;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);border-bottom:1px solid var(--border);background:rgba(255,255,255,.015);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.03);white-space:nowrap}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tr{text-align:right}.tc{text-align:center}
+.bd{display:inline-block;padding:2px 9px;border-radius:14px;font-size:10px;font-weight:600}
+.bd-g{background:var(--g-bg);color:var(--g)}.bd-r{background:var(--r-bg);color:var(--r)}
+.bd-y{background:var(--y-bg);color:var(--y)}.bd-b{background:var(--b-bg);color:var(--b)}.bd-p{background:rgba(168,85,247,.12);color:var(--p)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}.kg{grid-template-columns:repeat(2,1fr)}}
+.hr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hl{width:110px;font-size:11px;color:var(--dim);text-align:right;flex-shrink:0}
+.ht{flex:1;height:22px;background:rgba(255,255,255,.05);border-radius:5px;overflow:hidden}
+.hf{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:7px;font-size:10px;font-weight:600;transition:width .6s}
+.hv{font-size:11px;width:55px;text-align:right;flex-shrink:0}
+.bc{display:flex;align-items:flex-end;gap:10px;height:180px;padding:16px}
+.bcol{display:flex;flex-direction:column;align-items:center;flex:1}
+.bar{width:100%;max-width:50px;border-radius:5px 5px 0 0;min-height:3px}
+.blb{font-size:10px;color:var(--dim);margin-top:6px}.bvl{font-size:10px;font-weight:600;margin-bottom:3px}
+.fn{padding:16px}
+.fs{display:flex;align-items:center;gap:12px;margin-bottom:5px}
+.fb{height:32px;border-radius:5px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;transition:width .6s}
+.fi{font-size:11px;color:var(--dim);white-space:nowrap}
+.ins{margin-bottom:12px;padding:12px 14px;border-radius:0 8px 8px 0;font-size:12px;line-height:1.7}
+.ins-r{border-left:3px solid var(--r);background:rgba(239,68,68,.04)}
+.ins-g{border-left:3px solid var(--g);background:rgba(34,197,94,.04)}
+.ins-y{border-left:3px solid var(--y);background:rgba(234,179,8,.04)}
+.ins-b{border-left:3px solid var(--accent);background:rgba(99,102,241,.04)}
+.ins-p{border-left:3px solid var(--p);background:rgba(168,85,247,.04)}
+.wm{text-align:center;padding:32px;color:var(--dim);font-size:11px;border-top:1px solid var(--border);margin-top:32px}
+.split{display:flex;gap:16px;margin-bottom:16px}
+.split>div{flex:1;border-radius:8px;padding:14px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;font-size:11px;margin:3px}
+.score-lg{font-size:40px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="ctn">
+
+<div class="hdr">
+  <h1>PMAX MARKETING OPERATING SYSTEM</h1>
+  <p>B2B AI-Native · HubSpot + Google Sheets · Jan–Apr 2026</p>
+</div>
+
+<nav class="nav">
+  <button class="nb on" onclick="t(0)">📊 Channel Performance</button>
+  <button class="nb" onclick="t(1)">⚡ Highlight Activities</button>
+  <button class="nb" onclick="t(2)">📢 Media Ads</button>
+  <button class="nb" onclick="t(3)">💰 Budget</button>
+  <button class="nb" onclick="t(4)">🔄 Funnel</button>
+  <button class="nb" onclick="t(5)">🧮 MMM & Strategy</button>
+</nav>
+
+<!-- ===== TAB 0: CHANNEL PERFORMANCE ===== -->
+<div class="sec on" id="t0">
+  <div class="sh"><h2>Channel Performance Management</h2><p>Breakdown chi tiết từng kênh · HubSpot + Google Sheets · Jan–Apr 18, 2026</p></div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">Total Contacts</div><div class="kv">3,434</div><div class="ks">All sources, HubSpot</div></div>
+    <div class="kc"><div class="kl">MKT Contacts (ước tính)</div><div class="kv" style="color:var(--g)">~2,320</div><div class="ks">Trừ ~500 Careers + ~611 Direct</div></div>
+    <div class="kc"><div class="kl">Media Ads Leads</div><div class="kv">460</div><div class="ks">Google Sheets · CPL 84K</div></div>
+    <div class="kc"><div class="kl">Event + Ebook Leads</div><div class="kv">832</div><div class="ks">552 event + 280 ebook</div></div>
+    <div class="kc"><div class="kl">Deals Created</div><div class="kv">347</div><div class="ks">Pipeline ~592B VND</div></div>
+    <div class="kc"><div class="kl">Customers Won</div><div class="kv">13</div><div class="ks">Companies closed</div></div>
+  </div>
+
+  <!-- CRITICAL INSIGHT -->
+  <div class="ins ins-r"><strong style="color:var(--r)">⚠ Data Quality Alert:</strong> Direct Traffic (611 contacts) có ~83% từ /careers/ — là ứng viên tuyển dụng, KHÔNG phải MKT contacts. Cần tách riêng trong HubSpot để đo đúng MKT performance.</div>
+
+  <!-- Master Channel Table -->
+  <div class="tw">
+    <div class="tt">Tổng quan các kênh — HubSpot Source<span class="tag">3,434 contacts</span></div>
+    <table>
+      <thead><tr><th>Kênh (HubSpot Source)</th><th class="tr">Contacts</th><th class="tr">%</th><th>Phân loại</th><th>Ghi chú</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(255,255,255,.02)"><td style="font-weight:700">OFFLINE</td><td class="tr" style="font-weight:700">1,810</td><td class="tr">52.7%</td><td><span class="bd bd-g">Acquisition</span></td><td>BD nhập CRM + Event imports</td></tr>
+        <tr style="background:rgba(255,255,255,.02)"><td style="font-weight:700">SOCIAL_MEDIA</td><td class="tr" style="font-weight:700">827</td><td class="tr">24.1%</td><td><span class="bd bd-b">Hybrid</span></td><td>LinkedIn 194+ · Facebook 6</td></tr>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">DIRECT_TRAFFIC</td><td class="tr" style="font-weight:700">611</td><td class="tr">17.8%</td><td><span class="bd bd-r">⚠ Mixed</span></td><td>~83% Careers · ~17% MKT intent</td></tr>
+        <tr style="background:rgba(255,255,255,.02)"><td style="font-weight:700">ORGANIC_SEARCH</td><td class="tr" style="font-weight:700">144</td><td class="tr">4.2%</td><td><span class="bd bd-b">Hybrid</span></td><td>Google 91% · Bing 6% · Yahoo 3%</td></tr>
+        <tr><td style="font-weight:700">REFERRALS</td><td class="tr" style="font-weight:700">28</td><td class="tr">0.8%</td><td><span class="bd bd-p">Advocacy</span></td><td>Indeed 8 · Zalo 4 · Threads 3</td></tr>
+        <tr><td style="font-weight:700">OTHER_CAMPAIGNS</td><td class="tr" style="font-weight:700">8</td><td class="tr">0.2%</td><td><span class="bd bd-y">Campaigns</span></td><td>Zalo 2 · BrandsVN 2 · FB/CTM 2 · IG 2</td></tr>
+        <tr><td style="font-weight:700">PAID_SOCIAL</td><td class="tr" style="font-weight:700">2</td><td class="tr">0.1%</td><td><span class="bd bd-g">Acquisition</span></td><td>Facebook Ads (tracking gap!)</td></tr>
+        <tr style="font-weight:700;background:rgba(99,102,241,.06)"><td>TOTAL</td><td class="tr">3,434</td><td class="tr">100%</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== OFFLINE BREAKDOWN ===== -->
+  <div class="tw">
+    <div class="tt">🔎 OFFLINE — Breakdown chi tiết (1,810 contacts)<span class="tag">52.7% total</span></div>
+    <table>
+      <thead><tr><th>Sub-channel</th><th class="tr">Contacts</th><th class="tr">% of OFFLINE</th><th>Input Method</th><th>Kết quả cụ thể</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Events (Import/Manual)</td><td class="tr">~1,040</td><td class="tr">~57%</td><td>Bulk import + manual</td><td>HC Workshop 64 + Meta Event 488 + others</td></tr>
+        <tr><td style="padding-left:28px;color:var(--dim)">↳ Healthcare Workshop (25/03)</td><td class="tr">64</td><td class="tr"></td><td>Import</td><td>15 SQL · CR 23.4% · Cost 68M</td></tr>
+        <tr><td style="padding-left:28px;color:var(--dim)">↳ Meta Event HN (08/04)</td><td class="tr">488</td><td class="tr"></td><td>Import</td><td>19 SQL · CR 3.9% · Cost 129M</td></tr>
+        <tr><td style="padding-left:28px;color:var(--dim)">↳ Privilege Club + Others</td><td class="tr">~488</td><td class="tr"></td><td>Import</td><td>66 attendees Privilege Club</td></tr>
+        <tr><td style="font-weight:700">BD Manual Entry (CRM_UI)</td><td class="tr">~570</td><td class="tr">~31%</td><td>CRM_UI (117 identified)</td><td>BD team nhập từ outbound</td></tr>
+        <tr><td style="padding-left:28px;color:var(--dim)">↳ by 10+ BD reps</td><td class="tr"></td><td class="tr"></td><td>userId tracking</td><td>Top: user87590563 (38), user83044119 (24)</td></tr>
+        <tr><td style="font-weight:700">Chrome Extension</td><td class="tr">~110</td><td class="tr">~6%</td><td>EXTENSION (54 identified)</td><td>LinkedIn scraping → CRM</td></tr>
+        <tr><td style="font-weight:700">Conversations (Chat/Email)</td><td class="tr">~90</td><td class="tr">~5%</td><td>CONVERSATIONS (29 identified)</td><td>Inbound chat + email replies</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== SOCIAL MEDIA BREAKDOWN ===== -->
+  <div class="tw">
+    <div class="tt">🔎 SOCIAL_MEDIA — Breakdown chi tiết (827 contacts)<span class="tag">24.1% total</span></div>
+    <table>
+      <thead><tr><th>Platform</th><th class="tr">Contacts (identified)</th><th class="tr">% of Social</th><th>Vai trò</th><th>Monthly Trend</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">LinkedIn</td><td class="tr">194+</td><td class="tr">~97%</td><td><span class="bd bd-b">B2B Primary</span></td><td>Mar: 36 · Apr 1-18: 164 ↑↑</td></tr>
+        <tr><td style="font-weight:700">Facebook</td><td class="tr">6</td><td class="tr">~3%</td><td><span class="bd bd-y">Awareness</span></td><td>—</td></tr>
+        <tr><td style="font-weight:700">Unidentified platform</td><td class="tr">627</td><td class="tr">—</td><td><span class="bd bd-p">Likely LinkedIn</span></td><td>HubSpot không track source_data_1</td></tr>
+        <tr style="font-weight:700;background:rgba(99,102,241,.06)"><td>Insight</td><td class="tr" colspan="4" style="text-align:left;font-weight:500">LinkedIn đang là primary social channel. Tháng 4 tăng mạnh (164 vs 36 tháng 3) — content strategy đang work.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== DIRECT TRAFFIC BREAKDOWN ===== -->
+  <div class="tw">
+    <div class="tt">🔎 DIRECT_TRAFFIC — Breakdown chi tiết (611 contacts)<span class="tag" style="background:var(--r-bg);color:var(--r)">⚠ Data Quality Issue</span></div>
+    <table>
+      <thead><tr><th>Landing Page</th><th class="tr">Contacts</th><th class="tr">% of Direct</th><th>Phân loại</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">/careers/media-trainee (Launchpad 2026)</td><td class="tr">48</td><td class="tr">7.9%</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">/careers/account-trainee (Launchpad 2026)</td><td class="tr">38</td><td class="tr">6.2%</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">/careers/admin-executive</td><td class="tr">22</td><td class="tr">3.6%</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">/careers/qc-engineer-2026</td><td class="tr">13</td><td class="tr">2.1%</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+        <tr style="background:rgba(239,68,68,.04)"><td style="font-weight:700">/careers/* (20+ vị trí khác)</td><td class="tr">~390</td><td class="tr">~64%</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">pmax.com.vn/ (Homepage)</td><td class="tr">7</td><td class="tr">1.1%</td><td><span class="bd bd-g">MKT Intent</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">/pmax-careers (Employer Branding)</td><td class="tr">5</td><td class="tr">0.8%</td><td><span class="bd bd-y">EB</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Others (no path tracked)</td><td class="tr">~88</td><td class="tr">~14%</td><td><span class="bd bd-p">Unknown</span></td></tr>
+        <tr style="font-weight:700;background:rgba(239,68,68,.06)"><td>⚠ RECRUITMENT tổng</td><td class="tr">~511</td><td class="tr">~83.6%</td><td><span class="bd bd-r">Non-MKT</span></td></tr>
+        <tr style="font-weight:700;background:rgba(34,197,94,.06)"><td>✓ MKT INTENT tổng</td><td class="tr">~100</td><td class="tr">~16.4%</td><td><span class="bd bd-g">MKT</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== ORGANIC SEARCH BREAKDOWN ===== -->
+  <div class="g2">
+    <div class="tw">
+      <div class="tt">🔎 ORGANIC_SEARCH (144)</div>
+      <table>
+        <thead><tr><th>Search Engine</th><th class="tr">Contacts</th><th class="tr">%</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:700">Google</td><td class="tr">131</td><td class="tr">91.0%</td></tr>
+          <tr><td style="font-weight:700">Bing</td><td class="tr">8</td><td class="tr">5.6%</td></tr>
+          <tr><td style="font-weight:700">Yahoo</td><td class="tr">5</td><td class="tr">3.5%</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:10px 14px;font-size:11px;color:var(--dim)">Keywords: 100% "Unknown (SSL)" — cần Google Search Console để track</div>
+      <div style="padding:0 14px 10px">
+        <div class="hr"><div class="hl" style="width:50px">Jan</div><div class="ht"><div class="hf" style="width:11%;background:var(--b)">16</div></div></div>
+        <div class="hr"><div class="hl" style="width:50px">Feb</div><div class="ht"><div class="hf" style="width:1%;background:var(--dim)"></div></div><div class="hv">1</div></div>
+        <div class="hr"><div class="hl" style="width:50px">Mar</div><div class="ht"><div class="hf" style="width:66%;background:var(--g)">95</div></div></div>
+        <div class="hr"><div class="hl" style="width:50px">Apr</div><div class="ht"><div class="hf" style="width:22%;background:var(--c)">32</div></div></div>
+      </div>
+    </div>
+
+    <div class="tw">
+      <div class="tt">🔎 REFERRALS (28)</div>
+      <table>
+        <thead><tr><th>Referring Site</th><th class="tr">Contacts</th><th>Loại</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:700">Indeed (vn.indeed.com)</td><td class="tr">8</td><td><span class="bd bd-r">Recruitment</span></td></tr>
+          <tr><td style="font-weight:700">Zalo (jp.zaloapp.com / chat)</td><td class="tr">4</td><td><span class="bd bd-g">MKT</span></td></tr>
+          <tr><td style="font-weight:700">Threads (l.threads.com)</td><td class="tr">3</td><td><span class="bd bd-b">Social</span></td></tr>
+          <tr><td style="font-weight:700">Messenger (l.messenger.com)</td><td class="tr">2</td><td><span class="bd bd-b">Social</span></td></tr>
+          <tr><td style="font-weight:700">BrandsVietnam</td><td class="tr">1</td><td><span class="bd bd-g">MKT</span></td></tr>
+          <tr><td style="font-weight:700">SeoNgon</td><td class="tr">1</td><td><span class="bd bd-g">MKT</span></td></tr>
+          <tr><td style="font-weight:700">Others (Cốc Cốc, Google Docs...)</td><td class="tr">9</td><td><span class="bd bd-y">Mixed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== PAID MEDIA BREAKDOWN (from Google Sheets) ===== -->
+  <div class="tw">
+    <div class="tt">🔎 PAID MEDIA — Campaign-level breakdown (Google Sheets)<span class="tag">460 leads · 38.7M spent</span></div>
+    <table>
+      <thead><tr><th>Campaign</th><th>Platform</th><th>Mục đích</th><th class="tr">Leads</th><th class="tr">Spend</th><th class="tr">CPL</th><th>Branding / Acq</th><th>Hiệu quả</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Healthcare Event Ads</td><td>Facebook</td><td>Event Registration</td><td class="tr">275</td><td class="tr">17.4M</td><td class="tr" style="color:var(--g)">59,231</td><td><span class="bd bd-g">Acquisition</span></td><td><span class="bd bd-g">★★★★★</span></td></tr>
+        <tr><td style="font-weight:700">Media Branding</td><td>Facebook</td><td>Brand Awareness</td><td class="tr">161</td><td class="tr">12M</td><td class="tr" style="color:var(--g)">74,534</td><td><span class="bd bd-p">Branding</span></td><td><span class="bd bd-g">★★★★</span></td></tr>
+        <tr><td style="font-weight:700">BDS TikTok</td><td>TikTok</td><td>Lead Gen</td><td class="tr">82</td><td class="tr">7.5M</td><td class="tr" style="color:var(--g)">91,463</td><td><span class="bd bd-g">Acquisition</span></td><td><span class="bd bd-g">★★★★</span></td></tr>
+        <tr><td style="font-weight:700">Healthcare Ebook</td><td>Facebook</td><td>Content Download</td><td class="tr">96</td><td class="tr">10M</td><td class="tr" style="color:var(--y)">104,167</td><td><span class="bd bd-b">Hybrid</span></td><td><span class="bd bd-y">★★★</span></td></tr>
+        <tr><td style="font-weight:700">Beauty Ebook</td><td>Facebook</td><td>Content Download</td><td class="tr">43</td><td class="tr">5M</td><td class="tr" style="color:var(--y)">116,279</td><td><span class="bd bd-b">Hybrid</span></td><td><span class="bd bd-y">★★★</span></td></tr>
+        <tr><td style="font-weight:700">Vaccine Ebook</td><td>Facebook</td><td>Content Download</td><td class="tr">50</td><td class="tr">7M</td><td class="tr" style="color:var(--y)">140,000</td><td><span class="bd bd-b">Hybrid</span></td><td><span class="bd bd-y">★★★</span></td></tr>
+        <tr><td style="font-weight:700">Leadgen Ebook</td><td>Facebook</td><td>Content Download</td><td class="tr">27</td><td class="tr">5M</td><td class="tr" style="color:var(--o)">185,185</td><td><span class="bd bd-b">Hybrid</span></td><td><span class="bd bd-y">★★</span></td></tr>
+        <tr><td style="font-weight:700">Meta500 Event</td><td>Facebook</td><td>Big Event Reg</td><td class="tr">187</td><td class="tr">40M</td><td class="tr" style="color:var(--r)">213,904</td><td><span class="bd bd-g">Acquisition</span></td><td><span class="bd bd-r">★★</span></td></tr>
+        <tr><td style="font-weight:700">VMF Event</td><td>Facebook</td><td>Sponsorship</td><td class="tr">100</td><td class="tr">44M</td><td class="tr" style="color:var(--r)">440,000</td><td><span class="bd bd-g">Acquisition</span></td><td><span class="bd bd-r">★</span></td></tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 14px;font-size:11px;color:var(--dim)">⚠ HubSpot PAID_SOCIAL chỉ track 2 contacts — GAP lớn vs 460 leads từ ad platform. Nguyên nhân: form submit không đi qua HubSpot tracking (dùng FB Lead Form / Landing ngoài).</div>
+  </div>
+
+  <!-- ===== CONTENT MARKETING BREAKDOWN ===== -->
+  <div class="tw">
+    <div class="tt">🔎 CONTENT MKT (Ebooks) — Breakdown chi tiết (Google Sheets)<span class="tag">280 leads · 5 ebooks</span></div>
+    <table>
+      <thead><tr><th>Ebook</th><th>Vertical</th><th>Launch</th><th class="tr">Leads</th><th class="tr">FB Organic</th><th class="tr">FB Ads</th><th class="tr">Zalo</th><th class="tr">Connected</th><th class="tr">Invalid</th><th class="tr">Net Quality</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Leadgen Ebook</td><td>Multi-vertical</td><td>Nov '25</td><td class="tr">94</td><td class="tr">~60</td><td class="tr">~27</td><td class="tr">~7</td><td class="tr">30</td><td class="tr">27</td><td class="tr" style="color:var(--y)">~40%</td></tr>
+        <tr><td style="font-weight:700">Beauty Ebook</td><td>Cosmetics</td><td>Nov '25</td><td class="tr">70</td><td class="tr">~44</td><td class="tr">~22</td><td class="tr">~4</td><td class="tr">25</td><td class="tr">19</td><td class="tr" style="color:var(--y)">~37%</td></tr>
+        <tr><td style="font-weight:700">Healthcare Ebook</td><td>Healthcare</td><td>Mar '26</td><td class="tr">38</td><td class="tr">~24</td><td class="tr">~12</td><td class="tr">~2</td><td class="tr">—</td><td class="tr">—</td><td class="tr">TBD</td></tr>
+        <tr><td style="font-weight:700">FMCG Ebook</td><td>FMCG</td><td>Apr '26</td><td class="tr">11</td><td class="tr">~7</td><td class="tr">—</td><td class="tr">—</td><td class="tr">—</td><td class="tr">—</td><td class="tr">New</td></tr>
+        <tr><td style="font-weight:700">Vaccine Ebook</td><td>Healthcare</td><td>Oct '25</td><td class="tr">5</td><td class="tr">~3</td><td class="tr">—</td><td class="tr">—</td><td class="tr">—</td><td class="tr">—</td><td class="tr">Low vol</td></tr>
+        <tr style="font-weight:700;background:rgba(99,102,241,.06)"><td>TOTAL</td><td></td><td></td><td class="tr">280</td><td class="tr">158</td><td class="tr">54</td><td class="tr">11</td><td class="tr">55</td><td class="tr">46</td><td class="tr"></td></tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 14px;font-size:11px;color:var(--dim)">Source split: Facebook Organic 56% · Facebook Ads 19% · Zalo 4% · Others 21%</div>
+  </div>
+
+  <!-- ===== TRACKING GAP ===== -->
+  <div class="ins ins-r"><strong style="color:var(--r)">⚠ Tracking Gaps cần fix:</strong> (1) HubSpot PAID_SOCIAL chỉ 2 contacts vs 460 ads leads → FB Lead Forms không connected HubSpot. (2) OFFLINE 1,810 contacts không có sub-source rõ ràng → cần tag Event/BD/Activation khi import. (3) SOCIAL_MEDIA 627/827 contacts không identify được platform → check UTM setup.</div>
+  <div class="ins ins-g"><strong style="color:var(--g)">✓ Channels đang work:</strong> LinkedIn (194+ contacts, tháng 4 tăng 4.5x) · HC Workshop Events (23.4% SQL CR) · Ebooks (280 leads, scalable) · BD outbound (570+ contacts via CRM)</div>
+  <div class="ins ins-y"><strong style="color:var(--y)">→ Action items:</strong> (1) Kết nối FB Lead Forms ↔ HubSpot. (2) Tách contact Careers vs MKT trong Direct Traffic. (3) Chuẩn hóa UTM cho Social. (4) Tag sub-source khi import event leads.</div>
+
+  <!-- Monthly Trend -->
+  <div class="tw">
+    <div class="tt">Contacts theo tháng (All Sources)</div>
+    <div class="bc">
+      <div class="bcol"><div class="bvl">610</div><div class="bar" style="height:31%;background:var(--accent)"></div><div class="blb">Jan</div></div>
+      <div class="bcol"><div class="bvl">420</div><div class="bar" style="height:21%;background:var(--accent)"></div><div class="blb">Feb</div></div>
+      <div class="bcol"><div class="bvl" style="color:var(--g)">1,968</div><div class="bar" style="height:100%;background:var(--g)"></div><div class="blb">Mar</div></div>
+      <div class="bcol"><div class="bvl">436</div><div class="bar" style="height:22%;background:var(--c)"></div><div class="blb">Apr 1-18</div></div>
+    </div>
+    <div style="padding:0 16px 12px;font-size:11px;color:var(--dim)">Mar spike: Meta Event HN (488 leads) + Careers Launchpad 2026 campaign (140+ career contacts). Apr đang on pace ~830/month nếu extrapolate.</div>
+  </div>
+
+  <!-- Channel Source Distribution -->
+  <div class="tw">
+    <div class="tt">Contact Source Distribution (HubSpot)</div>
+    <div style="padding:16px">
+      <div class="hr"><div class="hl">OFFLINE</div><div class="ht"><div class="hf" style="width:52.7%;background:var(--accent)">1,810 (52.7%)</div></div></div>
+      <div class="hr"><div class="hl">Social Media</div><div class="ht"><div class="hf" style="width:24.1%;background:var(--c)">827 (24.1%) — LinkedIn 97%</div></div></div>
+      <div class="hr"><div class="hl">Direct Traffic</div><div class="ht"><div class="hf" style="width:17.8%;background:var(--r)">611 (17.8%) — ⚠ 83% Careers</div></div></div>
+      <div class="hr"><div class="hl">Organic Search</div><div class="ht"><div class="hf" style="width:4.2%;background:var(--y)"></div></div><div class="hv">144 (4.2%)</div></div>
+      <div class="hr"><div class="hl">Referrals</div><div class="ht"><div class="hf" style="width:0.8%;background:var(--p)"></div></div><div class="hv">28</div></div>
+      <div class="hr"><div class="hl">Other + Paid</div><div class="ht"><div class="hf" style="width:0.3%;background:var(--dim)"></div></div><div class="hv">10</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 1: HIGHLIGHT ACTIVITIES ===== -->
+<div class="sec" id="t1">
+  <div class="sh"><h2>Highlight Activities Performance</h2><p>Events · Ebooks · Activation — kết quả thực tế</p></div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">Event Raw Leads</div><div class="kv">552</div><div class="ks">2 events</div></div>
+    <div class="kc"><div class="kl">Event SQL</div><div class="kv">34</div><div class="ks">CR: 6.2%</div></div>
+    <div class="kc"><div class="kl">Ebook Leads</div><div class="kv">280</div><div class="ks">5 ebooks</div></div>
+    <div class="kc"><div class="kl">Activation Cost</div><div class="kv">197M</div><div class="ks">HC 68M + Meta 129M</div></div>
+  </div>
+
+  <!-- Events -->
+  <div class="tw">
+    <div class="tt">Events — Kết quả thực tế</div>
+    <table>
+      <thead><tr><th>Event</th><th>Ngày</th><th>Loại</th><th class="tr">Chi phí</th><th class="tr">Raw Lead</th><th class="tr">SQL</th><th class="tr">Brief</th><th class="tr">QB</th><th class="tr">CR Lead→SQL</th><th class="tr">CPL/SQL</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Healthcare Workshop</td><td>25/03</td><td>Workshop</td><td class="tr">68M</td><td class="tr">64</td><td class="tr">15</td><td class="tr">2</td><td class="tr">1</td><td class="tr">23.4%</td><td class="tr">4.5M</td></tr>
+        <tr><td style="font-weight:700">Meta Event HN</td><td>08/04</td><td>Booth/Activation</td><td class="tr">129M</td><td class="tr">488</td><td class="tr">19</td><td class="tr">0</td><td class="tr">0</td><td class="tr">3.9%</td><td class="tr">6.8M</td></tr>
+        <tr style="font-weight:700;background:rgba(255,255,255,.02)"><td>TOTAL</td><td></td><td></td><td class="tr">197M</td><td class="tr">552</td><td class="tr">34</td><td class="tr">2</td><td class="tr">1</td><td class="tr">6.2%</td><td class="tr">5.8M</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BD per event -->
+  <div class="g2">
+    <div class="tw">
+      <div class="tt">BD — Healthcare Event</div>
+      <table>
+        <thead><tr><th>BD</th><th class="tr">Lead</th><th class="tr">SQL</th><th class="tr">Brief</th><th class="tr">CR</th></tr></thead>
+        <tbody>
+          <tr><td>Thảo</td><td class="tr">24</td><td class="tr">8</td><td class="tr">1</td><td class="tr">33%</td></tr>
+          <tr><td>Đại</td><td class="tr">18</td><td class="tr">0</td><td class="tr">0</td><td class="tr">0%</td></tr>
+          <tr><td>Phương</td><td class="tr">16</td><td class="tr">3</td><td class="tr">0</td><td class="tr">19%</td></tr>
+          <tr><td>Ngọc</td><td class="tr">6</td><td class="tr">4</td><td class="tr">1</td><td class="tr">67%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tw">
+      <div class="tt">BD — Meta Event HN (top reps)</div>
+      <table>
+        <thead><tr><th>BD</th><th class="tr">Lead</th><th class="tr">SQL</th><th class="tr">CR</th></tr></thead>
+        <tbody>
+          <tr><td>MaiThu</td><td class="tr">136</td><td class="tr">5</td><td class="tr">3.7%</td></tr>
+          <tr><td>DuongLuong</td><td class="tr">43</td><td class="tr">1</td><td class="tr">2.3%</td></tr>
+          <tr><td>Hoa</td><td class="tr">24</td><td class="tr">3</td><td class="tr">12.5%</td></tr>
+          <tr><td>My</td><td class="tr">25</td><td class="tr">1</td><td class="tr">4.0%</td></tr>
+          <tr><td>Trang</td><td class="tr">27</td><td class="tr">0</td><td class="tr">0%</td></tr>
+          <tr><td>Nhi</td><td class="tr">23</td><td class="tr">0</td><td class="tr">0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Ebooks -->
+  <div class="tw">
+    <div class="tt">Ebooks — Kết quả thực tế<span class="tag">HAN Lead · 280 leads</span></div>
+    <table>
+      <thead><tr><th>Ebook</th><th>Thời gian</th><th class="tr">Leads</th><th class="tr">Connected</th><th class="tr">Invalid</th><th>Top Vertical</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Leadgen Ebook</td><td>Nov 2025</td><td class="tr">94</td><td class="tr">30</td><td class="tr">27</td><td>Mixed</td></tr>
+        <tr><td style="font-weight:700">Beauty Ebook</td><td>Nov 2025</td><td class="tr">70</td><td class="tr">25</td><td class="tr">19</td><td>Cosmetics</td></tr>
+        <tr><td style="font-weight:700">Healthcare Ebook</td><td>Mar 2026</td><td class="tr">38</td><td class="tr">—</td><td class="tr">—</td><td>Healthcare</td></tr>
+        <tr><td style="font-weight:700">FMCG Ebook</td><td>Apr 2026</td><td class="tr">11</td><td class="tr">—</td><td class="tr">—</td><td>FMCG</td></tr>
+        <tr><td style="font-weight:700">Vaccine Ebook</td><td>Oct 2025</td><td class="tr">5</td><td class="tr">—</td><td class="tr">—</td><td>Healthcare</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Ebook lead industry -->
+  <div class="tw">
+    <div class="tt">Ebook Leads theo ngành</div>
+    <div style="padding:16px">
+      <div class="hr"><div class="hl">Healthcare</div><div class="ht"><div class="hf" style="width:36%;background:var(--g)">50</div></div></div>
+      <div class="hr"><div class="hl">Agency</div><div class="ht"><div class="hf" style="width:33%;background:var(--b)">46</div></div></div>
+      <div class="hr"><div class="hl">Technology</div><div class="ht"><div class="hf" style="width:21%;background:var(--c)">30</div></div></div>
+      <div class="hr"><div class="hl">Education</div><div class="ht"><div class="hf" style="width:21%;background:var(--p)">29</div></div></div>
+      <div class="hr"><div class="hl">Fashion</div><div class="ht"><div class="hf" style="width:13%;background:var(--o)">18</div></div></div>
+      <div class="hr"><div class="hl">Consulting</div><div class="ht"><div class="hf" style="width:11%;background:var(--dim)">16</div></div></div>
+      <div class="hr"><div class="hl">Retail</div><div class="ht"><div class="hf" style="width:11%;background:var(--y)">16</div></div></div>
+      <div class="hr"><div class="hl">FMCG</div><div class="ht"><div class="hf" style="width:9%;background:var(--accent)">13</div></div></div>
+    </div>
+  </div>
+
+  <!-- Event attendee budget -->
+  <div class="tw">
+    <div class="tt">Meta Event HN — Budget size khách tham dự</div>
+    <div style="padding:16px">
+      <div class="hr"><div class="hl">&lt;100M</div><div class="ht"><div class="hf" style="width:34%;background:var(--dim)">63 (34%)</div></div></div>
+      <div class="hr"><div class="hl">100–300M</div><div class="ht"><div class="hf" style="width:33%;background:var(--b)">62 (33%)</div></div></div>
+      <div class="hr"><div class="hl">&gt;500M</div><div class="ht"><div class="hf" style="width:23%;background:var(--g)">43 (23%)</div></div></div>
+      <div class="hr"><div class="hl">300–500M</div><div class="ht"><div class="hf" style="width:10%;background:var(--p)">19 (10%)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: MEDIA ADS ===== -->
+<div class="sec" id="t2">
+  <div class="sh"><h2>Media Ads Performance</h2><p>Kết quả thực tế chạy quảng cáo Q1 2026</p></div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">Budget</div><div class="kv">80M</div><div class="ks">Q1 approved</div></div>
+    <div class="kc"><div class="kl">Spent</div><div class="kv">38.7M</div><div class="ks">Ad Account: 30.67M</div></div>
+    <div class="kc"><div class="kl">Leads</div><div class="kv">460</div><div class="ks">CPL: 84,163₫</div></div>
+    <div class="kc"><div class="kl">Impressions</div><div class="kv">1.86M</div><div class="ks">CPM: 20,793₫</div></div>
+    <div class="kc"><div class="kl">Clicks</div><div class="kv">7,300</div><div class="ks">CPC: 5,314₫</div></div>
+    <div class="kc"><div class="kl">Engagement</div><div class="kv">53K</div><div class="ks">CPE: 729₫</div></div>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Campaign — kết quả và chi phí thực tế</div>
+    <table>
+      <thead><tr><th>#</th><th>Campaign</th><th>Loại</th><th class="tr">Budget</th><th class="tr">Leads</th><th class="tr">CPL</th><th>Branding/Acq</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td style="font-weight:700">Healthcare Event Ads</td><td>Event Reg</td><td class="tr">17.4M</td><td class="tr">275</td><td class="tr">59,231₫</td><td><span class="bd bd-g">Acquisition</span></td></tr>
+        <tr><td>2</td><td style="font-weight:700">Media Branding</td><td>Awareness</td><td class="tr">12M</td><td class="tr">161</td><td class="tr">74,534₫</td><td><span class="bd bd-p">Branding</span></td></tr>
+        <tr><td>3</td><td style="font-weight:700">BDS TikTok</td><td>Lead Gen</td><td class="tr">7.5M</td><td class="tr">82</td><td class="tr">91,463₫</td><td><span class="bd bd-g">Acquisition</span></td></tr>
+        <tr><td>4</td><td style="font-weight:700">Healthcare Ebook</td><td>Content</td><td class="tr">10M</td><td class="tr">96</td><td class="tr">104,167₫</td><td><span class="bd bd-b">Hybrid</span></td></tr>
+        <tr><td>5</td><td style="font-weight:700">Beauty Ebook</td><td>Content</td><td class="tr">5M</td><td class="tr">43</td><td class="tr">116,279₫</td><td><span class="bd bd-b">Hybrid</span></td></tr>
+        <tr><td>6</td><td style="font-weight:700">Vaccine Ebook</td><td>Content</td><td class="tr">7M</td><td class="tr">50</td><td class="tr">140,000₫</td><td><span class="bd bd-b">Hybrid</span></td></tr>
+        <tr><td>7</td><td style="font-weight:700">Leadgen Ebook</td><td>Content</td><td class="tr">5M</td><td class="tr">27</td><td class="tr">185,185₫</td><td><span class="bd bd-b">Hybrid</span></td></tr>
+        <tr><td>8</td><td style="font-weight:700">Meta500 Event</td><td>Big Event</td><td class="tr">40M</td><td class="tr">187</td><td class="tr">213,904₫</td><td><span class="bd bd-g">Acquisition</span></td></tr>
+        <tr><td>9</td><td style="font-weight:700">VMF Event</td><td>Big Event</td><td class="tr">44M</td><td class="tr">100</td><td class="tr">440,000₫</td><td><span class="bd bd-g">Acquisition</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <div class="tt">CPL Benchmark — các campaign</div>
+    <div style="padding:16px">
+      <div class="hr"><div class="hl">HC Event</div><div class="ht"><div class="hf" style="width:13%;background:var(--g)">59K</div></div></div>
+      <div class="hr"><div class="hl">Branding</div><div class="ht"><div class="hf" style="width:17%;background:var(--g)">75K</div></div></div>
+      <div class="hr"><div class="hl">BDS TikTok</div><div class="ht"><div class="hf" style="width:21%;background:var(--g)">91K</div></div></div>
+      <div class="hr"><div class="hl">HC Ebook</div><div class="ht"><div class="hf" style="width:24%;background:var(--y)">104K</div></div></div>
+      <div class="hr"><div class="hl">Beauty Ebook</div><div class="ht"><div class="hf" style="width:26%;background:var(--y)">116K</div></div></div>
+      <div class="hr"><div class="hl">Vaccine Ebook</div><div class="ht"><div class="hf" style="width:32%;background:var(--y)">140K</div></div></div>
+      <div class="hr"><div class="hl">Leadgen Ebook</div><div class="ht"><div class="hf" style="width:42%;background:var(--o)">185K</div></div></div>
+      <div class="hr"><div class="hl">Meta500</div><div class="ht"><div class="hf" style="width:49%;background:var(--r)">214K</div></div></div>
+      <div class="hr"><div class="hl">VMF</div><div class="ht"><div class="hf" style="width:100%;background:var(--r)">440K</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 3: BUDGET ===== -->
+<div class="sec" id="t3">
+  <div class="sh"><h2>Budget Management</h2><p>Phân bổ ngân sách theo tháng và loại hoạt động · Triệu VND</p></div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">FY 2026 (100%)</div><div class="kv">3,962M</div><div class="ks">PPC 1,991M + Others 1,970M</div></div>
+    <div class="kc"><div class="kl">70% Post-Allocation</div><div class="kv">2,773M</div><div class="ks">30% → BD & Referral</div></div>
+    <div class="kc"><div class="kl">Q1 Actual</div><div class="kv">339M</div><div class="ks">PPC 282M + Other 57M</div></div>
+    <div class="kc"><div class="kl">Q1 Utilization</div><div class="kv">37.9%</div><div class="ks">339M / 893M planned</div></div>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Ngân sách theo tháng (Triệu VND)</div>
+    <table>
+      <thead><tr><th>Hạng mục</th><th class="tr">Jan</th><th class="tr">Feb</th><th class="tr">Mar</th><th class="tr">Apr</th><th class="tr">May</th><th class="tr">Jun</th><th class="tr">Jul</th><th class="tr">Aug</th><th class="tr">Sep</th><th class="tr">Oct</th><th class="tr">Nov</th><th class="tr">Dec</th><th class="tr" style="font-weight:700">FY</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:600">PPC</td><td class="tr">172</td><td class="tr">172</td><td class="tr">172</td><td class="tr">172</td><td class="tr">162</td><td class="tr">162</td><td class="tr">162</td><td class="tr">162</td><td class="tr">162</td><td class="tr">164</td><td class="tr">164</td><td class="tr">164</td><td class="tr" style="font-weight:700">1,991</td></tr>
+        <tr><td style="font-weight:600">Other MKT</td><td class="tr">136</td><td class="tr">83</td><td class="tr">159</td><td class="tr">120</td><td class="tr">132</td><td class="tr">106</td><td class="tr">293</td><td class="tr">419</td><td class="tr">123</td><td class="tr">161</td><td class="tr">132</td><td class="tr">106</td><td class="tr" style="font-weight:700">1,970</td></tr>
+        <tr style="font-weight:600;background:rgba(255,255,255,.02)"><td>SUM (100%)</td><td class="tr">308</td><td class="tr">255</td><td class="tr">331</td><td class="tr">292</td><td class="tr">295</td><td class="tr">269</td><td class="tr">455</td><td class="tr">581</td><td class="tr">285</td><td class="tr">325</td><td class="tr">296</td><td class="tr">271</td><td class="tr" style="font-weight:700">3,962</td></tr>
+        <tr style="color:var(--accent)"><td>70% (post-allocate)</td><td class="tr">215</td><td class="tr">178</td><td class="tr">231</td><td class="tr">204</td><td class="tr">206</td><td class="tr">188</td><td class="tr">319</td><td class="tr">407</td><td class="tr">200</td><td class="tr">227</td><td class="tr">207</td><td class="tr">190</td><td class="tr" style="font-weight:700">2,773</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Q1 Actual — đã chi thực tế</div>
+    <table>
+      <thead><tr><th>Hạng mục</th><th class="tr">Budget</th><th class="tr">Actual</th><th class="tr">% Sử dụng</th></tr></thead>
+      <tbody>
+        <tr><td>MKT PPC</td><td class="tr">516M</td><td class="tr">282M</td><td class="tr">54.6%</td></tr>
+        <tr><td>MKT Other</td><td class="tr">378M</td><td class="tr">57M</td><td class="tr">15.1%</td></tr>
+        <tr style="font-weight:700"><td>Total 70%</td><td class="tr">625M</td><td class="tr">237M</td><td class="tr">37.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Budget theo Quý</div>
+    <div class="bc">
+      <div class="bcol"><div class="bvl">893M</div><div class="bar" style="height:68%;background:var(--accent)"></div><div class="blb">Q1</div></div>
+      <div class="bcol"><div class="bvl">855M</div><div class="bar" style="height:65%;background:var(--b)"></div><div class="blb">Q2</div></div>
+      <div class="bcol"><div class="bvl">1,321M</div><div class="bar" style="height:100%;background:var(--g)"></div><div class="blb">Q3</div></div>
+      <div class="bcol"><div class="bvl">892M</div><div class="bar" style="height:68%;background:var(--c)"></div><div class="blb">Q4</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAB 4: FUNNEL ===== -->
+<div class="sec" id="t4">
+  <div class="sh"><h2>Company Funnel</h2><p>HubSpot · Chiều company · Jan–Apr 2026</p></div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">Total Companies</div><div class="kv">1,122</div><div class="ks">Created 2026</div></div>
+    <div class="kc"><div class="kl">Lead</div><div class="kv">56</div><div class="ks">5.0%</div></div>
+    <div class="kc"><div class="kl">Opportunity</div><div class="kv">131</div><div class="ks">11.7%</div></div>
+    <div class="kc"><div class="kl">Customer</div><div class="kv">13</div><div class="ks">1.2%</div></div>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Company Lifecycle Funnel</div>
+    <div class="fn">
+      <div class="fs"><div class="fb" style="width:100%;background:linear-gradient(90deg,var(--accent),var(--b))">Total Companies — 1,122</div></div>
+      <div class="fs"><div class="fb" style="width:82%;background:rgba(255,255,255,.08)">Chưa gán stage — 922</div><div class="fi">82.2%</div></div>
+      <div class="fs"><div class="fb" style="width:18%;background:var(--c)">Lead — 56</div><div class="fi">5.0%</div></div>
+      <div class="fs"><div class="fb" style="width:35%;background:var(--b)">Opportunity — 131</div><div class="fi">11.7%</div></div>
+      <div class="fs"><div class="fb" style="width:4%;background:var(--g)">Customer — 13</div><div class="fi">1.2%</div></div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Conversion giữa các stage</div>
+    <table>
+      <thead><tr><th>Stage</th><th class="tr">Từ</th><th class="tr">Đến</th><th class="tr">Conversion</th></tr></thead>
+      <tbody>
+        <tr><td>Company → Lead</td><td class="tr">1,122</td><td class="tr">56</td><td class="tr">5.0%</td></tr>
+        <tr><td>Company → Opportunity</td><td class="tr">1,122</td><td class="tr">131</td><td class="tr">11.7%</td></tr>
+        <tr><td>Opportunity → Customer</td><td class="tr">131</td><td class="tr">13</td><td class="tr">9.9%</td></tr>
+        <tr><td>End-to-end</td><td class="tr">1,122</td><td class="tr">13</td><td class="tr">1.2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <div class="tt">Top Companies đang ở Opportunity (có nhiều deals nhất)</div>
+    <table>
+      <thead><tr><th>Company</th><th class="tr">Deals</th><th class="tr">Contacts</th><th>Ngành</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Prudential</td><td class="tr">2</td><td class="tr">0</td><td>Finance</td></tr>
+        <tr><td style="font-weight:700">TTC Phú Quốc</td><td class="tr">2</td><td class="tr">1</td><td>Hospitality</td></tr>
+        <tr><td style="font-weight:700">DURAflex</td><td class="tr">2</td><td class="tr">2</td><td>Manufacturing</td></tr>
+        <tr><td style="font-weight:700">VĨNH TƯỜNG</td><td class="tr">2</td><td class="tr">2</td><td>Construction</td></tr>
+        <tr><td style="font-weight:700">Techcombank</td><td class="tr">2</td><td class="tr">0</td><td>Finance</td></tr>
+        <tr><td style="font-weight:700">MeyGroup (2 projects)</td><td class="tr">4</td><td class="tr">2</td><td>Real Estate</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== TAB 5: MMM & STRATEGY ===== -->
+<div class="sec" id="t5">
+  <div class="sh"><h2>MMM & Investment Strategy</h2><p>Kênh nào hiệu quả nhất? Đầu tư vào đâu? Priority High/Medium/Low</p></div>
+
+  <!-- Channel Effectiveness -->
+  <div class="tw">
+    <div class="tt">Channel Effectiveness — Branding × Acquisition Mapping</div>
+    <table>
+      <thead><tr><th>Kênh</th><th class="tc">Branding</th><th class="tc">Acquisition</th><th class="tc">Volume thực tế</th><th class="tc">Chi phí/kết quả</th><th class="tc">Composite</th><th>Hành động</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Focused Events (HC Workshop)</td><td class="tc">●●●●○</td><td class="tc">●●●●●</td><td class="tc">64 leads, 15 SQL</td><td class="tc">CR 23.4%</td><td class="tc" style="font-weight:700;color:var(--g)">9.2</td><td><span class="bd bd-g">HIGH ↑↑</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Organic Social</td><td class="tc">●●●●●</td><td class="tc">●●●○○</td><td class="tc">827 contacts</td><td class="tc">Zero cost</td><td class="tc" style="font-weight:700;color:var(--g)">8.8</td><td><span class="bd bd-g">HIGH ↑↑</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Industry Ebooks</td><td class="tc">●●●●○</td><td class="tc">●●●●○</td><td class="tc">280 leads</td><td class="tc">~104K CPL</td><td class="tc" style="font-weight:700;color:var(--g)">8.5</td><td><span class="bd bd-g">HIGH ↑</span></td></tr>
+        <tr><td style="font-weight:700">Direct Traffic</td><td class="tc">●●●●●</td><td class="tc">●●○○○</td><td class="tc">611 contacts</td><td class="tc">Organic</td><td class="tc" style="font-weight:700">7.5</td><td><span class="bd bd-b">MAINTAIN</span></td></tr>
+        <tr><td style="font-weight:700">Media Branding Ads</td><td class="tc">●●●●●</td><td class="tc">●●○○○</td><td class="tc">161 leads</td><td class="tc">75K CPL</td><td class="tc" style="font-weight:700">7.3</td><td><span class="bd bd-y">MEDIUM ↑</span></td></tr>
+        <tr><td style="font-weight:700">SEO</td><td class="tc">●●●○○</td><td class="tc">●●●○○</td><td class="tc">144 contacts</td><td class="tc">Zero cost</td><td class="tc" style="font-weight:700">6.8</td><td><span class="bd bd-y">MEDIUM</span></td></tr>
+        <tr><td style="font-weight:700">PPC</td><td class="tc">●○○○○</td><td class="tc">●●●●○</td><td class="tc">—</td><td class="tc">~80K CPL</td><td class="tc" style="font-weight:700">6.2</td><td><span class="bd bd-y">MEDIUM</span></td></tr>
+        <tr style="background:rgba(239,68,68,.03)"><td style="font-weight:700">Big Events (Meta type)</td><td class="tc">●●●○○</td><td class="tc">●●○○○</td><td class="tc">488 leads, 19 SQL</td><td class="tc">CR 3.9%</td><td class="tc" style="font-weight:700;color:var(--r)">4.2</td><td><span class="bd bd-r">LOW ↓</span></td></tr>
+        <tr style="background:rgba(239,68,68,.03)"><td style="font-weight:700">VMF Sponsorship</td><td class="tc">●●○○○</td><td class="tc">●○○○○</td><td class="tc">100 leads</td><td class="tc">440K CPL</td><td class="tc" style="font-weight:700;color:var(--r)">2.8</td><td><span class="bd bd-r">LOW ↓↓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Vertical Priority -->
+  <div class="tw">
+    <div class="tt">Vertical — nên đầu tư vào đâu?</div>
+    <table>
+      <thead><tr><th>Vertical</th><th class="tr">Ebook Leads</th><th class="tr">Event Leads</th><th class="tr">HubSpot (top accounts)</th><th>Strategy (Ansoff)</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Healthcare & Cosmetic</td><td class="tr">55</td><td class="tr">64</td><td class="tr">Abbott, Mắt SG</td><td>Market Penetration</td><td><span class="bd bd-g">HIGH</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">Finance / Insurance</td><td class="tr">11</td><td class="tr">—</td><td class="tr">FE Credit, Home Credit, Prudential, Techcombank</td><td>Market Penetration</td><td><span class="bd bd-g">HIGH</span></td></tr>
+        <tr style="background:rgba(34,197,94,.04)"><td style="font-weight:700">FMCG</td><td class="tr">24</td><td class="tr">—</td><td class="tr">CJ Bibigo, Nevia</td><td>Product Development</td><td><span class="bd bd-g">HIGH</span></td></tr>
+        <tr><td style="font-weight:700">Technology</td><td class="tr">30</td><td class="tr">—</td><td class="tr">HONOR, Bosch, TikTok</td><td>Market Development</td><td><span class="bd bd-y">MEDIUM</span></td></tr>
+        <tr><td style="font-weight:700">Retail</td><td class="tr">16</td><td class="tr">—</td><td class="tr">—</td><td>Market Development</td><td><span class="bd bd-y">MEDIUM</span></td></tr>
+        <tr><td style="font-weight:700">Agency / Media</td><td class="tr">46</td><td class="tr">High</td><td class="tr">PinPoint</td><td>Diversification</td><td><span class="bd bd-b">MAINTAIN</span></td></tr>
+        <tr><td style="font-weight:700">Education</td><td class="tr">29</td><td class="tr">—</td><td class="tr">—</td><td>Diversification</td><td><span class="bd bd-r">LOW</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Solution Priority -->
+  <div class="tw">
+    <div class="tt">Solution / Product — nên đầu tư vào đâu?</div>
+    <table>
+      <thead><tr><th>Solution</th><th>Hiện trạng</th><th>Branding Fit</th><th>Acquisition Fit</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">Media Ads (Paid Media)</td><td>97% Rev — core</td><td>Low</td><td>High</td><td><span class="bd bd-g">MAINTAIN — Core</span></td></tr>
+        <tr><td style="font-weight:700">Total MKT Consulting</td><td>Growing</td><td>High — Thought Leader</td><td>High</td><td><span class="bd bd-g">HIGH — Differentiator</span></td></tr>
+        <tr><td style="font-weight:700">MCN / Livestream / Influencer</td><td>New — trend signal</td><td>Medium</td><td>High</td><td><span class="bd bd-g">HIGH — New Growth</span></td></tr>
+        <tr><td style="font-weight:700">Creative (CFP)</td><td>GP2 tăng</td><td>High</td><td>Medium</td><td><span class="bd bd-y">MEDIUM</span></td></tr>
+        <tr><td style="font-weight:700">Data / LeadScan / LeadMax</td><td>Pre-revenue</td><td>Medium</td><td>High</td><td><span class="bd bd-y">MEDIUM — Moat</span></td></tr>
+        <tr><td style="font-weight:700">E-commerce (Total Commerce)</td><td>Moderate</td><td>Low</td><td>Medium</td><td><span class="bd bd-b">MAINTAIN</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Branding vs Acquisition Split -->
+  <div class="tw">
+    <div class="tt">Branding vs Acquisition — hiện tại và đề xuất</div>
+    <div style="padding:16px">
+      <div class="split">
+        <div style="background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3)">
+          <div style="font-size:10px;color:var(--dim)">HIỆN TẠI BRANDING</div>
+          <div class="score-lg" style="color:var(--p)">40%</div>
+          <div style="font-size:11px">~1,585M VND</div>
+        </div>
+        <div style="background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3)">
+          <div style="font-size:10px;color:var(--dim)">HIỆN TẠI ACQUISITION</div>
+          <div class="score-lg" style="color:var(--g)">60%</div>
+          <div style="font-size:11px">~2,377M VND</div>
+        </div>
+      </div>
+      <div class="split">
+        <div style="background:rgba(99,102,241,.15);border:2px solid var(--accent)">
+          <div style="font-size:10px;color:var(--dim)">ĐỀ XUẤT BRANDING</div>
+          <div class="score-lg" style="color:var(--accent)">50%</div>
+          <div style="font-size:11px">Tăng SOV, Salience, Equity</div>
+        </div>
+        <div style="background:rgba(6,182,212,.15);border:2px solid var(--c)">
+          <div style="font-size:10px;color:var(--dim)">ĐỀ XUẤT ACQUISITION</div>
+          <div class="score-lg" style="color:var(--c)">50%</div>
+          <div style="font-size:11px">Focus vào kênh hiệu quả cao</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--dim);text-align:center">Binet & Field B2B optimal: 46:54 · Growth phase nên push branding lên 50% để build mental availability</div>
+    </div>
+  </div>
+
+  <!-- Summary insights -->
+  <div class="ins ins-g"><strong style="color:var(--g)">HIGH — Đầu tư mạnh:</strong> Focused Healthcare Events (SQL CR 23.4%) · Organic Social (24% contacts, zero cost) · Industry Ebooks (280 leads, scalable) · Healthcare & Finance verticals (pipeline mạnh)</div>
+  <div class="ins ins-y"><strong style="color:var(--y)">MEDIUM — Tối ưu:</strong> PPC (đang under-spend) · Media Branding Ads (CPL 75K tốt) · FMCG vertical (mới launch ebook) · Technology vertical (HONOR, Bosch)</div>
+  <div class="ins ins-r"><strong style="color:var(--r)">LOW — Cắt giảm/Review:</strong> Big Generic Events (Meta type — 3.9% SQL CR) · VMF Sponsorship (440K CPL) · Education & Fashion verticals</div>
+</div>
+
+</div>
+<div class="wm">PMAX Marketing OS · Apr 18, 2026 · Data: HubSpot + Google Sheets · Frameworks: 8S · Binet & Field · Ansoff · BCG · 95-5 Rule</div>
+<script>function t(i){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));document.getElementById('t'+i).classList.add('on');document.querySelectorAll('.nb')[i].classList.add('on')}</script>
+</body>
+</html>
